@@ -69,7 +69,11 @@ def discover(root: str | Path = ".", pattern: str = "test_*.py") -> list:
             if name.startswith("_"):
                 continue
 
-            if inspect.isfunction(obj) and name.startswith(TEST_METHOD_PREFIX):
+            if (
+                inspect.isfunction(obj)
+                and name.startswith(TEST_METHOD_PREFIX)
+                and obj.__module__ == module.__name__
+            ):
                 cases.append(obj)
 
     return cases
