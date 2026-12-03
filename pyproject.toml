@@ -9,6 +9,9 @@ description = "pygrit: test-lab harness — descobre e executa casos de teste au
 requires-python = ">=3.9"
 readme = "README.md"
 
+[project.scripts]
+pygrit = "pygrit.scripts.runner:main"
+
 [project.optional-dependencies]
 dev = ["pytest>=7"]
 
